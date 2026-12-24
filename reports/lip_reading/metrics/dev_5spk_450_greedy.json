@@ -1,0 +1,76 @@
+{
+  "train_speakers": [
+    "s1",
+    "s3",
+    "s4",
+    "s5",
+    "s6"
+  ],
+  "test_speakers": [
+    "s2"
+  ],
+  "epochs": 25,
+  "train_loss_per_epoch": [
+    2.9038,
+    2.4717,
+    2.2357,
+    1.9658,
+    1.7692,
+    1.6316,
+    1.5519,
+    1.477,
+    1.4189,
+    1.3751,
+    1.3484,
+    1.318,
+    1.3007,
+    1.273,
+    1.2612,
+    1.2415,
+    1.2021,
+    1.183,
+    1.1519,
+    1.1314,
+    1.1165,
+    1.1017,
+    1.0924,
+    1.087,
+    1.0832
+  ],
+  "seen": {
+    "n_clips": 10,
+    "empty_predictions": 0,
+    "CER": 48.77,
+    "WER": 93.33
+  },
+  "unseen": {
+    "n_clips": 100,
+    "empty_predictions": 0,
+    "CER": 52.73,
+    "WER": 95.0
+  },
+  "seed": 42,
+  "batch_size": 4,
+  "holdout_role": "pilot_holdout",
+  "validation_ids_sha256": "907d059967bf2b681e834a63173b1d030a640b5bf849808041bcd51cfca80e52",
+  "holdout_ids_sha256": "98425ba0c674da04661e615aa5c4248f48c256fcf3c5f5013fe7f41671079d1a",
+  "train_clips_per_speaker": {
+    "s1": 90,
+    "s3": 90,
+    "s4": 90,
+    "s5": 90,
+    "s6": 90
+  },
+  "candidate_caps": {
+    "s1": 220,
+    "s2": 100,
+    "s3": 220,
+    "s4": 220,
+    "s5": 150,
+    "s6": 150
+  },
+  "optimizer_updates": 2825,
+  "train_n_clips": 450,
+  "train_ids_sha256": "96fad6ff6cd5cb1e60e11150ce00f503bd74049db1ad4c0ed08f66e0da285a60",
+  "baseline_metrics_file": "lip450-1223-121601-metrics.json"
+}

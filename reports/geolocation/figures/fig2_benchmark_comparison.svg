@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="380" viewBox="0 0 900 380" style="background:#fff;font-family:Segoe UI,Arial,sans-serif">
+  <text x="450.0" y="26" text-anchor="middle" font-size="14" font-weight="bold" fill="#111">Figure 2: Geolocation Performance vs. Baseline and OSV-5M Reference</text>
+  <text x="252.5" y="56" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#111">(a) Geoscore (Higher is Better)</text>
+<line x1="75" y1="70" x2="75" y2="320" stroke="#333" stroke-width="1.2"/>
+<line x1="75" y1="320" x2="430" y2="320" stroke="#333" stroke-width="1.2"/>
+<text x="33" y="195.0" text-anchor="middle" font-size="11" fill="#222" transform="rotate(-90 33 195.0)">Geoscore (max 5,000)</text>
+<rect x="94.5" y="285.4" width="49.7" height="34.6" fill="#999999" stroke="#222" stroke-width="0.6"/>
+<text x="119.4" y="279.4" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">331.7</text>
+<text x="119.4" y="338.0" text-anchor="middle" font-size="10.5" fill="#222">Baseline</text>
+<rect x="183.3" y="139.8" width="49.7" height="180.2" fill="#66c2a5" stroke="#222" stroke-width="0.6"/>
+<text x="208.1" y="133.8" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">1729.4</text>
+<text x="208.1" y="338.0" text-anchor="middle" font-size="10.5" fill="#222">Exp 1 (15k)</text>
+<rect x="272.0" y="115.2" width="49.7" height="204.8" fill="#1b9e77" stroke="#222" stroke-width="0.6"/>
+<text x="296.9" y="109.2" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">1965.9</text>
+<text x="296.9" y="338.0" text-anchor="middle" font-size="10.5" fill="#222">Exp 2 (50k)</text>
+<rect x="360.8" y="106.2" width="49.7" height="213.8" fill="#386cb0" stroke="#222" stroke-width="0.6"/>
+<text x="385.6" y="100.2" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">2052.0</text>
+<text x="385.6" y="338.0" text-anchor="middle" font-size="10.5" fill="#222">OSV-5M (4.89M)</text>
+
+  <text x="687.5" y="56" text-anchor="middle" font-size="12.5" font-weight="bold" fill="#111">(b) Mean Haversine Error (Lower is Better)</text>
+<line x1="510" y1="70" x2="510" y2="320" stroke="#333" stroke-width="1.2"/>
+<line x1="510" y1="320" x2="865" y2="320" stroke="#333" stroke-width="1.2"/>
+<text x="468" y="195.0" text-anchor="middle" font-size="11" fill="#222" transform="rotate(-90 468 195.0)">Mean Error (km)</text>
+<rect x="529.5" y="102.6" width="49.7" height="217.4" fill="#999999" stroke="#222" stroke-width="0.6"/>
+<text x="554.4" y="96.6" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">9,129 km</text>
+<text x="554.4" y="338.0" text-anchor="middle" font-size="10.5" fill="#222">Baseline</text>
+<rect x="618.3" y="214.8" width="49.7" height="105.2" fill="#66c2a5" stroke="#222" stroke-width="0.6"/>
+<text x="643.1" y="208.8" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">4,418 km</text>
+<text x="643.1" y="338.0" text-anchor="middle" font-size="10.5" fill="#222">Exp 1 (15k)</text>
+<rect x="707.0" y="222.3" width="49.7" height="97.7" fill="#1b9e77" stroke="#222" stroke-width="0.6"/>
+<text x="731.9" y="216.3" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">4,102 km</text>
+<text x="731.9" y="338.0" text-anchor="middle" font-size="10.5" fill="#222">Exp 2 (50k)</text>
+<rect x="795.8" y="248.8" width="49.7" height="71.2" fill="#386cb0" stroke="#222" stroke-width="0.6"/>
+<text x="820.6" y="242.8" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#111">2,992 km</text>
+<text x="820.6" y="338.0" text-anchor="middle" font-size="10.5" fill="#222">OSV-5M (4.89M)</text>
+
+</svg>

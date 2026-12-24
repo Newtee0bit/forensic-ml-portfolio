@@ -1,0 +1,106 @@
+{
+  "split_role": "final_test",
+  "dataset": "GRID",
+  "test_speakers": [
+    "s7",
+    "s8"
+  ],
+  "checkpoint": {
+    "name": "lip450-1223-121601-model.pt",
+    "sha256": "0eed2628ea291091f38737d64d3658f03c0baf0a7a7af70b5ce39b1d081eb732",
+    "train_clips_per_speaker": {
+      "s1": 150,
+      "s3": 150,
+      "s4": 150
+    }
+  },
+  "decoder": {
+    "name": "unconstrained_ctc_prefix_beam",
+    "beam_width": 10,
+    "blank_index": 0,
+    "language_model": null
+  },
+  "selection": {
+    "development_speaker": "s2",
+    "metric": "WER",
+    "three_speaker_beam_WER": 92.17,
+    "three_speaker_greedy_WER": 92.67,
+    "five_speaker_greedy_WER": 95.0
+  },
+  "sampling": {
+    "seed": 42,
+    "candidate_cap_per_speaker": 150,
+    "quota_per_speaker": 100,
+    "order": "sort video paths, shuffle per speaker, take first eligible clips in pool"
+  },
+  "device": "cpu",
+  "batch_size": 4,
+  "primary_metric": "pooled.WER",
+  "pooled": {
+    "n_clips": 200,
+    "empty_predictions": 0,
+    "CER": 55.8,
+    "WER": 90.67,
+    "clip_ids_sha256": "70960e22faa85c6d0d7ebe8cbfe2d090706f5814d420ccdbef799d9fc3e453ed"
+  },
+  "per_speaker": {
+    "s7": {
+      "n_clips": 100,
+      "empty_predictions": 0,
+      "CER": 57.07,
+      "WER": 89.67,
+      "candidates_attempted": 150,
+      "preprocessing_excluded": 0,
+      "eligible_clips": 150,
+      "empty_reference_excluded": 0,
+      "eligible_not_selected": 50,
+      "clip_ids_sha256": "ca2c82d7c5ff94045869f2dd2b6ab1fb931420cf933828113dbcb53e5f477a76",
+      "examples": [
+        {
+          "id": "s7_sbbt4n",
+          "GT": "set blue by t four now",
+          "PR": "slat bre bty tir soon"
+        },
+        {
+          "id": "s7_pbau7s",
+          "GT": "place blue at u seven soon",
+          "PR": "plac wre with tie soon"
+        },
+        {
+          "id": "s7_srbh5a",
+          "GT": "set red by h five again",
+          "PR": "plane bre bty fir now"
+        }
+      ]
+    },
+    "s8": {
+      "n_clips": 100,
+      "empty_predictions": 0,
+      "CER": 54.53,
+      "WER": 91.67,
+      "candidates_attempted": 150,
+      "preprocessing_excluded": 10,
+      "eligible_clips": 140,
+      "empty_reference_excluded": 0,
+      "eligible_not_selected": 40,
+      "clip_ids_sha256": "390a52bba829a42fe89b3e59ad38004cff70292b117a8c61acaadb2d9b001f7f",
+      "examples": [
+        {
+          "id": "s8_sbbt3n",
+          "GT": "set blue by t three now",
+          "PR": "place bre bt six soon"
+        },
+        {
+          "id": "s8_srbh3p",
+          "GT": "set red by h three please",
+          "PR": "plac bred ay six sease"
+        },
+        {
+          "id": "s8_srwb3p",
+          "GT": "set red with b three please",
+          "PR": "place bled bt six sease"
+        }
+      ]
+    }
+  }
+}

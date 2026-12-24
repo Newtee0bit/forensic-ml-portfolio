@@ -1,0 +1,45 @@
+{
+  "speaker": "s2",
+  "holdout_role": "pilot_holdout",
+  "holdout_ids_sha256": "98425ba0c674da04661e615aa5c4248f48c256fcf3c5f5013fe7f41671079d1a",
+  "device": "cpu",
+  "beam_width": 10,
+  "saved_greedy": {
+    "n_clips": 100,
+    "empty_predictions": 0,
+    "CER": 59.98,
+    "WER": 92.67
+  },
+  "greedy": {
+    "n_clips": 100,
+    "empty_predictions": 0,
+    "CER": 59.98,
+    "WER": 92.67
+  },
+  "beam": {
+    "n_clips": 100,
+    "empty_predictions": 0,
+    "CER": 59.21,
+    "WER": 92.17
+  },
+  "examples": [
+    {
+      "id": "s2_sbbuzs",
+      "GT": "set blue by u zero soon",
+      "greedy_PR": "lay ble n sine lease",
+      "beam_PR": "lay ble it sine lease"
+    },
+    {
+      "id": "s2_pbbc5p",
+      "GT": "place blue by c five please",
+      "greedy_PR": "slay gre t sive agaie",
+      "beam_PR": "slay gre t sie agaie"
+    },
+    {
+      "id": "s2_srbiza",
+      "GT": "set red by i zero again",
+      "greedy_PR": "ly gre t tige again",
+      "beam_PR": "ly gre bt tige again"
+    }
+  ]
+}

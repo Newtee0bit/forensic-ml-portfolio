@@ -1,0 +1,1331 @@
+{
+  "gpu": "Tesla T4",
+  "models": {
+    "b32": {
+      "arch": "ViT-B-32",
+      "pretrained": "laion2b_s34b_b79k",
+      "download_mb": 605.1,
+      "image_encoder_params_m": 87.8,
+      "embed_dim": 512,
+      "preprocess": "Compose(\n    Resize(size=224, interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=(224, 224))\n    MaybeConvertMode()\n    MaybeToTensor()\n    Normalize(mean=(0.48145466, 0.4578275, 0.40821073), std=(0.26862954, 0.26130258, 0.27577711))\n)"
+    },
+    "l14": {
+      "arch": "ViT-L-14",
+      "pretrained": "laion2b_s32b_b82k",
+      "download_mb": 1710.6,
+      "image_encoder_params_m": 304.0,
+      "embed_dim": 768,
+      "preprocess": "Compose(\n    Resize(size=224, interpolation=bicubic, max_size=None, antialias=True)\n    CenterCrop(size=(224, 224))\n    MaybeConvertMode()\n    MaybeToTensor()\n    Normalize(mean=(0.5, 0.5, 0.5), std=(0.5, 0.5, 0.5))\n)"
+    }
+  },
+  "identical_preprocessing": false,
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "epochs": 20,
+  "split_counts": {
+    "train": 50000,
+    "calibration": 5000,
+    "test": 5000,
+    "train_cal_id_overlap": 0
+  },
+  "shipped_b32_head_on_fresh_features": {
+    "geoscore": 1969.37,
+    "country_acc_pct": 37.4,
+    "country_correct": 1870,
+    "mean_km": 4104.23,
+    "median_km": 1714.14,
+    "canada_support": 276,
+    "canada_to_us": 109,
+    "canada_to_us_pct": 39.49,
+    "us_to_canada": 13
+  },
+  "runs": {
+    "b32": [
+      {
+        "geoscore": 1973.99,
+        "country_acc_pct": 37.12,
+        "country_correct": 1856,
+        "mean_km": 4082.5,
+        "median_km": 1700.0,
+        "canada_support": 276,
+        "canada_to_us": 115,
+        "canada_to_us_pct": 41.67,
+        "us_to_canada": 22,
+        "seed": 42
+      },
+      {
+        "geoscore": 1978.97,
+        "country_acc_pct": 37.28,
+        "country_correct": 1864,
+        "mean_km": 4069.93,
+        "median_km": 1680.24,
+        "canada_support": 276,
+        "canada_to_us": 111,
+        "canada_to_us_pct": 40.22,
+        "us_to_canada": 22,
+        "seed": 43
+      },
+      {
+        "geoscore": 1974.81,
+        "country_acc_pct": 37.9,
+        "country_correct": 1895,
+        "mean_km": 4103.45,
+        "median_km": 1690.63,
+        "canada_support": 276,
+        "canada_to_us": 108,
+        "canada_to_us_pct": 39.13,
+        "us_to_canada": 21,
+        "seed": 44
+      }
+    ],
+    "l14": [
+      {
+        "geoscore": 2411.33,
+        "country_acc_pct": 45.7,
+        "country_correct": 2285,
+        "mean_km": 3076.4,
+        "median_km": 1002.61,
+        "canada_support": 276,
+        "canada_to_us": 98,
+        "canada_to_us_pct": 35.51,
+        "us_to_canada": 22,
+        "seed": 42
+      },
+      {
+        "geoscore": 2405.41,
+        "country_acc_pct": 46.16,
+        "country_correct": 2308,
+        "mean_km": 3099.36,
+        "median_km": 990.6,
+        "canada_support": 276,
+        "canada_to_us": 108,
+        "canada_to_us_pct": 39.13,
+        "us_to_canada": 25,
+        "seed": 43
+      },
+      {
+        "geoscore": 2416.04,
+        "country_acc_pct": 45.56,
+        "country_correct": 2278,
+        "mean_km": 3047.84,
+        "median_km": 972.99,
+        "canada_support": 276,
+        "canada_to_us": 114,
+        "canada_to_us_pct": 41.3,
+        "us_to_canada": 20,
+        "seed": 44
+      }
+    ]
+  },
+  "cpu_latency_colab_vm": {
+    "threads": 1,
+    "cpu_count": 2,
+    "note": "Colab VM CPU, fp32, batch 1, preprocess+encode",
+    "b32": {
+      "p50_ms": 160.9,
+      "p95_ms": 177.6
+    },
+    "l14": {
+      "p50_ms": 1942.3,
+      "p95_ms": 2560.3
+    }
+  },
+  "runtime_evidence": {
+    "packages": {
+      "torch": "2.14.1+cu130",
+      "open-clip-torch": "4.3.0",
+      "numpy": "2.4.6",
+      "pandas": "2.2.3",
+      "huggingface_hub": "1.33.0",
+      "pillow": "13.0.0"
+    },
+    "python": "3.13.18",
+    "datasets": {
+      "train.csv": {
+        "revision": "cff33609b56b54d8743b7ee7a416eb8433e9a681",
+        "etag": "e227f37faf2102d97d10a60b0c78658e896e783b53081d0ca08eb73acdd10206"
+      },
+      "test.csv": {
+        "revision": "cff33609b56b54d8743b7ee7a416eb8433e9a681",
+        "etag": "50c1226ece0cf2dd22f1047b495c18fdae61fba5626345967e6afce3390fadfc"
+      },
+      "images/train/00.zip": {
+        "revision": "cff33609b56b54d8743b7ee7a416eb8433e9a681",
+        "etag": "d5e323b36ff953705942681ff0edeb47820158ab2d58e34218332624a4def254"
+      },
+      "images/test/00.zip": {
+        "revision": "cff33609b56b54d8743b7ee7a416eb8433e9a681",
+        "etag": "a04c58c2b79efe74b44b8e4d452cee863794607628c87c44fae26eb4e72bab2a"
+      },
+      "images/train/01.zip": {
+        "revision": "cff33609b56b54d8743b7ee7a416eb8433e9a681",
+        "etag": "6fa3ea16ee6f932dd2d70f36a4109cfa5a19ac4736075956f87f7f8010e24996"
+      }
+    },
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.00GHz",
+    "raw_directory_exists_after_extraction": false
+  },
+  "provenance": {
+    "ordered_id_sha256_newline_join": {
+      "train": "e0491df12e70160167b40f5cd3a434aa2cbce1b7ef5c9db36e36855f58124f36",
+      "cal": "7e7f886798ad7fd48e2396db24a04d0a7a3e688001530bc315f47cfd29e10390",
+      "test": "ce80c40e31e84d807492d921a055b41fd27695cf310e65065a82c645d350c135"
+    },
+    "test_record_hash_matches_recovered_demo": true,
+    "matched_test_hash_format": "newline_join",
+    "pairwise_id_overlap": {
+      "train_cal": 0,
+      "train_test": 0,
+      "cal_test": 0
+    },
+    "input_sha256": {
+      "geo_mlp_50k.pt": "0d15fc4b3ff2538ce035c370fd03404e1fa07d2527ef9b9131f4d3bb1532b744",
+      "geo_cells_1000.npz": "6e1a04350515aa247524c9da0d6c8eb996d756b6afc0bcd5b03a66d86f5906d6"
+    },
+    "split_selection": {
+      "train": "images/train/00.zip: first 50,000 lexicographically sorted paths",
+      "calibration": "images/train/01.zip: seeded random sample of 5,000 from sorted entries, seed 0",
+      "evaluation": "images/test/00.zip: first 5,000 lexicographically sorted paths"
+    },
+    "released_head": {
+      "file": "geo_mlp_vitl14.pt",
+      "sha256": "d08f7aafe4400a4d3cdba8bae5c64067730b947467da8bdf439281ba4bf0d271",
+      "seed": 42,
+      "selection": "First configured seed, independent of test rank"
+    }
+  },
+  "calibration": {
+    "shipped_b32": {
+      "temperature": 1.1910324328794826,
+      "n_calibration": 5000,
+      "n_eval": 5000,
+      "nll_cal_before": 3.6236,
+      "nll_cal_after": 3.5579,
+      "nll_test_before": 5.0868,
+      "nll_test_after": 4.8407,
+      "ece": {
+        "cell_top1": {
+          "before": 0.1612,
+          "after": 0.0763,
+          "before_ci95": [
+            0.1522,
+            0.1718
+          ],
+          "after_ci95": [
+            0.0676,
+            0.0866
+          ],
+          "mean_conf_before": 0.3136,
+          "mean_conf_after": 0.2291,
+          "accuracy": 0.1528
+        },
+        "country": {
+          "before": 0.1045,
+          "after": 0.0261,
+          "before_ci95": [
+            0.0934,
+            0.1187
+          ],
+          "after_ci95": [
+            0.022,
+            0.0416
+          ],
+          "mean_conf_before": 0.4785,
+          "mean_conf_after": 0.3967,
+          "accuracy": 0.374
+        }
+      },
+      "benchmark_metrics_eval": {
+        "geoscore_T1": 1969.37,
+        "geoscore_calibrated": 1969.65,
+        "country_acc_pct": 37.4,
+        "country_acc_pct_T1": 37.4
+      },
+      "rule_selection_on_calibration": {
+        "max_prob": {
+          "threshold": 0.16654913127422333,
+          "cal_selective_country_acc_pct": 72.43,
+          "cal_coverage": 0.6
+        },
+        "norm_entropy_conf": {
+          "threshold": 0.4103348161075224,
+          "cal_selective_country_acc_pct": 74.27,
+          "cal_coverage": 0.6
+        },
+        "country_mass": {
+          "threshold": 0.3738343417644501,
+          "cal_selective_country_acc_pct": 82.4,
+          "cal_coverage": 0.6
+        }
+      },
+      "chosen_rule": {
+        "score": "norm_entropy_conf",
+        "threshold": 0.4103348161075224,
+        "target_coverage": 0.6,
+        "eval_coverage": 0.4776,
+        "eval_selective_country_acc_pct": 51.13,
+        "eval_abstained_country_acc_pct": 24.85,
+        "eval_selective_geoscore": 2569.5,
+        "eval_abstained_geoscore": 1421.2,
+        "eval_selective_median_km": 795.4,
+        "eval_abstained_median_km": 3399.0
+      },
+      "presets_fitted_on_calibration": [
+        {
+          "target_coverage": 1.0,
+          "threshold": 0.0,
+          "eval_coverage": 1.0,
+          "eval_country_acc_pct": 37.4,
+          "eval_geoscore": 1969.7
+        },
+        {
+          "target_coverage": 0.8,
+          "threshold": 0.3433548661720548,
+          "eval_coverage": 0.7168,
+          "eval_country_acc_pct": 43.97,
+          "eval_geoscore": 2266.8
+        },
+        {
+          "target_coverage": 0.6,
+          "threshold": 0.4103348161075224,
+          "eval_coverage": 0.4776,
+          "eval_country_acc_pct": 51.13,
+          "eval_geoscore": 2569.5
+        },
+        {
+          "target_coverage": 0.4,
+          "threshold": 0.4916247088073036,
+          "eval_coverage": 0.2752,
+          "eval_country_acc_pct": 61.99,
+          "eval_geoscore": 3029.4
+        },
+        {
+          "target_coverage": 0.2,
+          "threshold": 0.6206198456243234,
+          "eval_coverage": 0.1068,
+          "eval_country_acc_pct": 73.6,
+          "eval_geoscore": 3550.2
+        }
+      ],
+      "presets_by_score_fitted_on_calibration": {
+        "max_prob": [
+          {
+            "target_coverage": 1.0,
+            "threshold": 0.0,
+            "eval_coverage": 1.0,
+            "eval_country_acc_pct": 37.4,
+            "eval_geoscore": 1969.7
+          },
+          {
+            "target_coverage": 0.8,
+            "threshold": 0.10747412592172623,
+            "eval_coverage": 0.7438,
+            "eval_country_acc_pct": 43.37,
+            "eval_geoscore": 2217.0
+          },
+          {
+            "target_coverage": 0.6,
+            "threshold": 0.16654913127422333,
+            "eval_coverage": 0.5138,
+            "eval_country_acc_pct": 49.12,
+            "eval_geoscore": 2472.4
+          },
+          {
+            "target_coverage": 0.4,
+            "threshold": 0.2545029819011688,
+            "eval_coverage": 0.3004,
+            "eval_country_acc_pct": 56.59,
+            "eval_geoscore": 2820.5
+          },
+          {
+            "target_coverage": 0.2,
+            "threshold": 0.4320034086704254,
+            "eval_coverage": 0.1254,
+            "eval_country_acc_pct": 66.19,
+            "eval_geoscore": 3273.4
+          }
+        ],
+        "norm_entropy_conf": [
+          {
+            "target_coverage": 1.0,
+            "threshold": 0.0,
+            "eval_coverage": 1.0,
+            "eval_country_acc_pct": 37.4,
+            "eval_geoscore": 1969.7
+          },
+          {
+            "target_coverage": 0.8,
+            "threshold": 0.3433548661720548,
+            "eval_coverage": 0.7168,
+            "eval_country_acc_pct": 43.97,
+            "eval_geoscore": 2266.8
+          },
+          {
+            "target_coverage": 0.6,
+            "threshold": 0.4103348161075224,
+            "eval_coverage": 0.4776,
+            "eval_country_acc_pct": 51.13,
+            "eval_geoscore": 2569.5
+          },
+          {
+            "target_coverage": 0.4,
+            "threshold": 0.4916247088073036,
+            "eval_coverage": 0.2752,
+            "eval_country_acc_pct": 61.99,
+            "eval_geoscore": 3029.4
+          },
+          {
+            "target_coverage": 0.2,
+            "threshold": 0.6206198456243234,
+            "eval_coverage": 0.1068,
+            "eval_country_acc_pct": 73.6,
+            "eval_geoscore": 3550.2
+          }
+        ]
+      },
+      "curves_eval": {
+        "max_prob": [
+          {
+            "coverage": 1.0,
+            "n": 5000,
+            "threshold": 0.02452349290251732,
+            "country_acc_pct": 37.4,
+            "geoscore": 1969.7,
+            "median_km": 1712.8
+          },
+          {
+            "coverage": 0.8,
+            "n": 4000,
+            "threshold": 0.09658675640821457,
+            "country_acc_pct": 41.9,
+            "geoscore": 2160.7,
+            "median_km": 1345.0
+          },
+          {
+            "coverage": 0.6,
+            "n": 3000,
+            "threshold": 0.14107172191143036,
+            "country_acc_pct": 46.8,
+            "geoscore": 2381.8,
+            "median_km": 1044.6
+          },
+          {
+            "coverage": 0.4,
+            "n": 2000,
+            "threshold": 0.20714300870895386,
+            "country_acc_pct": 52.35,
+            "geoscore": 2624.3,
+            "median_km": 724.7
+          },
+          {
+            "coverage": 0.2,
+            "n": 1000,
+            "threshold": 0.3321678340435028,
+            "country_acc_pct": 61.4,
+            "geoscore": 3056.5,
+            "median_km": 349.9
+          }
+        ],
+        "norm_entropy_conf": [
+          {
+            "coverage": 1.0,
+            "n": 5000,
+            "threshold": 0.17703778201592046,
+            "country_acc_pct": 37.4,
+            "geoscore": 1969.7,
+            "median_km": 1712.8
+          },
+          {
+            "coverage": 0.8,
+            "n": 4000,
+            "threshold": 0.3214132153241964,
+            "country_acc_pct": 42.15,
+            "geoscore": 2184.5,
+            "median_km": 1325.9
+          },
+          {
+            "coverage": 0.6,
+            "n": 3000,
+            "threshold": 0.37534342046250235,
+            "country_acc_pct": 47.5,
+            "geoscore": 2407.6,
+            "median_km": 1007.8
+          },
+          {
+            "coverage": 0.4,
+            "n": 2000,
+            "threshold": 0.4368265989231058,
+            "country_acc_pct": 54.55,
+            "geoscore": 2708.8,
+            "median_km": 660.1
+          },
+          {
+            "coverage": 0.2,
+            "n": 1000,
+            "threshold": 0.5351756070580695,
+            "country_acc_pct": 66.4,
+            "geoscore": 3230.3,
+            "median_km": 312.7
+          }
+        ],
+        "country_mass": [
+          {
+            "coverage": 1.0,
+            "n": 5000,
+            "threshold": 0.03529240936040878,
+            "country_acc_pct": 37.4,
+            "geoscore": 1969.7,
+            "median_km": 1712.8
+          },
+          {
+            "coverage": 0.8,
+            "n": 4000,
+            "threshold": 0.16522110998630524,
+            "country_acc_pct": 44.02,
+            "geoscore": 2188.5,
+            "median_km": 1279.0
+          },
+          {
+            "coverage": 0.6,
+            "n": 3000,
+            "threshold": 0.2640902101993561,
+            "country_acc_pct": 52.2,
+            "geoscore": 2447.8,
+            "median_km": 930.5
+          },
+          {
+            "coverage": 0.4,
+            "n": 2000,
+            "threshold": 0.40770530700683594,
+            "country_acc_pct": 63.25,
+            "geoscore": 2774.7,
+            "median_km": 615.7
+          },
+          {
+            "coverage": 0.2,
+            "n": 1000,
+            "threshold": 0.6476926803588867,
+            "country_acc_pct": 80.0,
+            "geoscore": 3309.6,
+            "median_km": 355.5
+          }
+        ]
+      },
+      "curves_eval_uncalibrated_max_prob": [
+        {
+          "coverage": 1.0,
+          "n": 5000,
+          "threshold": 0.03354032710194588,
+          "country_acc_pct": 37.4,
+          "geoscore": 1969.4,
+          "median_km": 1714.1
+        },
+        {
+          "coverage": 0.8,
+          "n": 4000,
+          "threshold": 0.14034391939640045,
+          "country_acc_pct": 41.83,
+          "geoscore": 2157.7,
+          "median_km": 1345.5
+        },
+        {
+          "coverage": 0.6,
+          "n": 3000,
+          "threshold": 0.20668642222881317,
+          "country_acc_pct": 46.53,
+          "geoscore": 2367.3,
+          "median_km": 1071.3
+        },
+        {
+          "coverage": 0.4,
+          "n": 2000,
+          "threshold": 0.2987021505832672,
+          "country_acc_pct": 51.0,
+          "geoscore": 2576.2,
+          "median_km": 769.8
+        },
+        {
+          "coverage": 0.2,
+          "n": 1000,
+          "threshold": 0.46413886547088623,
+          "country_acc_pct": 58.7,
+          "geoscore": 2958.7,
+          "median_km": 402.9
+        }
+      ]
+    },
+    "b32": {
+      "temperature": 1.1876182336619248,
+      "n_calibration": 5000,
+      "n_eval": 5000,
+      "nll_cal_before": 3.6115,
+      "nll_cal_after": 3.5483,
+      "nll_test_before": 5.0497,
+      "nll_test_after": 4.8129,
+      "ece": {
+        "cell_top1": {
+          "before": 0.1579,
+          "after": 0.0749,
+          "before_ci95": [
+            0.1487,
+            0.1668
+          ],
+          "after_ci95": [
+            0.0655,
+            0.0838
+          ],
+          "mean_conf_before": 0.3117,
+          "mean_conf_after": 0.2287,
+          "accuracy": 0.1538
+        },
+        "country": {
+          "before": 0.1043,
+          "after": 0.0279,
+          "before_ci95": [
+            0.0942,
+            0.116
+          ],
+          "after_ci95": [
+            0.0236,
+            0.0433
+          ],
+          "mean_conf_before": 0.4755,
+          "mean_conf_after": 0.3951,
+          "accuracy": 0.3712
+        }
+      },
+      "benchmark_metrics_eval": {
+        "geoscore_T1": 1973.99,
+        "geoscore_calibrated": 1973.89,
+        "country_acc_pct": 37.12,
+        "country_acc_pct_T1": 37.12
+      },
+      "rule_selection_on_calibration": {
+        "max_prob": {
+          "threshold": 0.16826459765434265,
+          "cal_selective_country_acc_pct": 73.6,
+          "cal_coverage": 0.6
+        },
+        "norm_entropy_conf": {
+          "threshold": 0.4129178077646907,
+          "cal_selective_country_acc_pct": 74.43,
+          "cal_coverage": 0.6
+        },
+        "country_mass": {
+          "threshold": 0.37158292531967163,
+          "cal_selective_country_acc_pct": 83.37,
+          "cal_coverage": 0.6
+        }
+      },
+      "chosen_rule": {
+        "score": "norm_entropy_conf",
+        "threshold": 0.4129178077646907,
+        "target_coverage": 0.6,
+        "eval_coverage": 0.481,
+        "eval_selective_country_acc_pct": 52.18,
+        "eval_abstained_country_acc_pct": 23.16,
+        "eval_selective_geoscore": 2600.7,
+        "eval_abstained_geoscore": 1393.0,
+        "eval_selective_median_km": 779.4,
+        "eval_abstained_median_km": 3350.5
+      },
+      "presets_fitted_on_calibration": [
+        {
+          "target_coverage": 1.0,
+          "threshold": 0.0,
+          "eval_coverage": 1.0,
+          "eval_country_acc_pct": 37.12,
+          "eval_geoscore": 1973.9
+        },
+        {
+          "target_coverage": 0.8,
+          "threshold": 0.3457520034795978,
+          "eval_coverage": 0.7186,
+          "eval_country_acc_pct": 43.78,
+          "eval_geoscore": 2277.9
+        },
+        {
+          "target_coverage": 0.6,
+          "threshold": 0.4129178077646907,
+          "eval_coverage": 0.481,
+          "eval_country_acc_pct": 52.18,
+          "eval_geoscore": 2600.7
+        },
+        {
+          "target_coverage": 0.4,
+          "threshold": 0.49138012437274986,
+          "eval_coverage": 0.2786,
+          "eval_country_acc_pct": 61.81,
+          "eval_geoscore": 3015.5
+        },
+        {
+          "target_coverage": 0.2,
+          "threshold": 0.6227685949857005,
+          "eval_coverage": 0.1052,
+          "eval_country_acc_pct": 73.0,
+          "eval_geoscore": 3624.7
+        }
+      ],
+      "presets_by_score_fitted_on_calibration": {
+        "max_prob": [
+          {
+            "target_coverage": 1.0,
+            "threshold": 0.0,
+            "eval_coverage": 1.0,
+            "eval_country_acc_pct": 37.12,
+            "eval_geoscore": 1973.9
+          },
+          {
+            "target_coverage": 0.8,
+            "threshold": 0.10837025195360184,
+            "eval_coverage": 0.7442,
+            "eval_country_acc_pct": 43.19,
+            "eval_geoscore": 2237.5
+          },
+          {
+            "target_coverage": 0.6,
+            "threshold": 0.16826459765434265,
+            "eval_coverage": 0.51,
+            "eval_country_acc_pct": 49.57,
+            "eval_geoscore": 2512.8
+          },
+          {
+            "target_coverage": 0.4,
+            "threshold": 0.25826770067214966,
+            "eval_coverage": 0.2984,
+            "eval_country_acc_pct": 56.84,
+            "eval_geoscore": 2806.7
+          },
+          {
+            "target_coverage": 0.2,
+            "threshold": 0.4238778352737427,
+            "eval_coverage": 0.124,
+            "eval_country_acc_pct": 66.45,
+            "eval_geoscore": 3310.9
+          }
+        ],
+        "norm_entropy_conf": [
+          {
+            "target_coverage": 1.0,
+            "threshold": 0.0,
+            "eval_coverage": 1.0,
+            "eval_country_acc_pct": 37.12,
+            "eval_geoscore": 1973.9
+          },
+          {
+            "target_coverage": 0.8,
+            "threshold": 0.3457520034795978,
+            "eval_coverage": 0.7186,
+            "eval_country_acc_pct": 43.78,
+            "eval_geoscore": 2277.9
+          },
+          {
+            "target_coverage": 0.6,
+            "threshold": 0.4129178077646907,
+            "eval_coverage": 0.481,
+            "eval_country_acc_pct": 52.18,
+            "eval_geoscore": 2600.7
+          },
+          {
+            "target_coverage": 0.4,
+            "threshold": 0.49138012437274986,
+            "eval_coverage": 0.2786,
+            "eval_country_acc_pct": 61.81,
+            "eval_geoscore": 3015.5
+          },
+          {
+            "target_coverage": 0.2,
+            "threshold": 0.6227685949857005,
+            "eval_coverage": 0.1052,
+            "eval_country_acc_pct": 73.0,
+            "eval_geoscore": 3624.7
+          }
+        ]
+      },
+      "curves_eval": {
+        "max_prob": [
+          {
+            "coverage": 1.0,
+            "n": 5000,
+            "threshold": 0.023284001275897026,
+            "country_acc_pct": 37.12,
+            "geoscore": 1973.9,
+            "median_km": 1700.0
+          },
+          {
+            "coverage": 0.8,
+            "n": 4000,
+            "threshold": 0.09613194316625595,
+            "country_acc_pct": 41.7,
+            "geoscore": 2173.0,
+            "median_km": 1332.4
+          },
+          {
+            "coverage": 0.6,
+            "n": 3000,
+            "threshold": 0.1427428126335144,
+            "country_acc_pct": 46.8,
+            "geoscore": 2397.6,
+            "median_km": 1003.3
+          },
+          {
+            "coverage": 0.4,
+            "n": 2000,
+            "threshold": 0.2086365520954132,
+            "country_acc_pct": 53.4,
+            "geoscore": 2670.1,
+            "median_km": 670.3
+          },
+          {
+            "coverage": 0.2,
+            "n": 1000,
+            "threshold": 0.3359632194042206,
+            "country_acc_pct": 61.9,
+            "geoscore": 3039.5,
+            "median_km": 347.0
+          }
+        ],
+        "norm_entropy_conf": [
+          {
+            "coverage": 1.0,
+            "n": 5000,
+            "threshold": 0.17931650654997244,
+            "country_acc_pct": 37.12,
+            "geoscore": 1973.9,
+            "median_km": 1700.0
+          },
+          {
+            "coverage": 0.8,
+            "n": 4000,
+            "threshold": 0.3225183045691644,
+            "country_acc_pct": 41.62,
+            "geoscore": 2190.0,
+            "median_km": 1295.7
+          },
+          {
+            "coverage": 0.6,
+            "n": 3000,
+            "threshold": 0.3766567709512749,
+            "country_acc_pct": 47.63,
+            "geoscore": 2440.6,
+            "median_km": 973.9
+          },
+          {
+            "coverage": 0.4,
+            "n": 2000,
+            "threshold": 0.44129886589811884,
+            "country_acc_pct": 55.2,
+            "geoscore": 2750.7,
+            "median_km": 617.9
+          },
+          {
+            "coverage": 0.2,
+            "n": 1000,
+            "threshold": 0.5370702528514755,
+            "country_acc_pct": 66.5,
+            "geoscore": 3203.1,
+            "median_km": 311.8
+          }
+        ],
+        "country_mass": [
+          {
+            "coverage": 1.0,
+            "n": 5000,
+            "threshold": 0.0349218025803566,
+            "country_acc_pct": 37.12,
+            "geoscore": 1973.9,
+            "median_km": 1700.0
+          },
+          {
+            "coverage": 0.8,
+            "n": 4000,
+            "threshold": 0.16087506711483002,
+            "country_acc_pct": 43.77,
+            "geoscore": 2202.2,
+            "median_km": 1272.2
+          },
+          {
+            "coverage": 0.6,
+            "n": 3000,
+            "threshold": 0.26220792531967163,
+            "country_acc_pct": 52.1,
+            "geoscore": 2451.6,
+            "median_km": 922.6
+          },
+          {
+            "coverage": 0.4,
+            "n": 2000,
+            "threshold": 0.40369391441345215,
+            "country_acc_pct": 62.95,
+            "geoscore": 2757.5,
+            "median_km": 614.0
+          },
+          {
+            "coverage": 0.2,
+            "n": 1000,
+            "threshold": 0.6397740244865417,
+            "country_acc_pct": 79.6,
+            "geoscore": 3321.8,
+            "median_km": 343.5
+          }
+        ]
+      },
+      "curves_eval_uncalibrated_max_prob": [
+        {
+          "coverage": 1.0,
+          "n": 5000,
+          "threshold": 0.03231842815876007,
+          "country_acc_pct": 37.12,
+          "geoscore": 1974.0,
+          "median_km": 1700.0
+        },
+        {
+          "coverage": 0.8,
+          "n": 4000,
+          "threshold": 0.13844378292560577,
+          "country_acc_pct": 41.75,
+          "geoscore": 2170.1,
+          "median_km": 1337.5
+        },
+        {
+          "coverage": 0.6,
+          "n": 3000,
+          "threshold": 0.2073090523481369,
+          "country_acc_pct": 46.0,
+          "geoscore": 2370.6,
+          "median_km": 1041.5
+        },
+        {
+          "coverage": 0.4,
+          "n": 2000,
+          "threshold": 0.2983666658401489,
+          "country_acc_pct": 52.05,
+          "geoscore": 2608.8,
+          "median_km": 755.5
+        },
+        {
+          "coverage": 0.2,
+          "n": 1000,
+          "threshold": 0.4686197340488434,
+          "country_acc_pct": 59.9,
+          "geoscore": 2956.4,
+          "median_km": 391.8
+        }
+      ]
+    },
+    "l14": {
+      "temperature": 1.1307452322497653,
+      "n_calibration": 5000,
+      "n_eval": 5000,
+      "nll_cal_before": 3.0781,
+      "nll_cal_after": 3.0441,
+      "nll_test_before": 4.3625,
+      "nll_test_after": 4.2314,
+      "ece": {
+        "cell_top1": {
+          "before": 0.1626,
+          "after": 0.0965,
+          "before_ci95": [
+            0.1529,
+            0.173
+          ],
+          "after_ci95": [
+            0.0874,
+            0.107
+          ],
+          "mean_conf_before": 0.3606,
+          "mean_conf_after": 0.2945,
+          "accuracy": 0.198
+        },
+        "country": {
+          "before": 0.0759,
+          "after": 0.024,
+          "before_ci95": [
+            0.065,
+            0.0862
+          ],
+          "after_ci95": [
+            0.0193,
+            0.0387
+          ],
+          "mean_conf_before": 0.5329,
+          "mean_conf_after": 0.4688,
+          "accuracy": 0.457
+        }
+      },
+      "benchmark_metrics_eval": {
+        "geoscore_T1": 2411.33,
+        "geoscore_calibrated": 2411.73,
+        "country_acc_pct": 45.7,
+        "country_acc_pct_T1": 45.7
+      },
+      "rule_selection_on_calibration": {
+        "max_prob": {
+          "threshold": 0.23995140194892883,
+          "cal_selective_country_acc_pct": 82.43,
+          "cal_coverage": 0.6
+        },
+        "norm_entropy_conf": {
+          "threshold": 0.48913802675814194,
+          "cal_selective_country_acc_pct": 83.6,
+          "cal_coverage": 0.6
+        },
+        "country_mass": {
+          "threshold": 0.5377736687660217,
+          "cal_selective_country_acc_pct": 91.23,
+          "cal_coverage": 0.6
+        }
+      },
+      "chosen_rule": {
+        "score": "norm_entropy_conf",
+        "threshold": 0.48913802675814194,
+        "target_coverage": 0.6,
+        "eval_coverage": 0.4328,
+        "eval_selective_country_acc_pct": 64.14,
+        "eval_abstained_country_acc_pct": 31.63,
+        "eval_selective_geoscore": 3235.6,
+        "eval_abstained_geoscore": 1783.0,
+        "eval_selective_median_km": 340.6,
+        "eval_abstained_median_km": 1924.8
+      },
+      "presets_fitted_on_calibration": [
+        {
+          "target_coverage": 1.0,
+          "threshold": 0.0,
+          "eval_coverage": 1.0,
+          "eval_country_acc_pct": 45.7,
+          "eval_geoscore": 2411.7
+        },
+        {
+          "target_coverage": 0.8,
+          "threshold": 0.4002451421423409,
+          "eval_coverage": 0.6752,
+          "eval_country_acc_pct": 55.45,
+          "eval_geoscore": 2854.2
+        },
+        {
+          "target_coverage": 0.6,
+          "threshold": 0.48913802675814194,
+          "eval_coverage": 0.4328,
+          "eval_country_acc_pct": 64.14,
+          "eval_geoscore": 3235.6
+        },
+        {
+          "target_coverage": 0.4,
+          "threshold": 0.5866864750823998,
+          "eval_coverage": 0.249,
+          "eval_country_acc_pct": 72.21,
+          "eval_geoscore": 3588.6
+        },
+        {
+          "target_coverage": 0.2,
+          "threshold": 0.7137592474111347,
+          "eval_coverage": 0.1024,
+          "eval_country_acc_pct": 79.1,
+          "eval_geoscore": 3994.6
+        }
+      ],
+      "presets_by_score_fitted_on_calibration": {
+        "max_prob": [
+          {
+            "target_coverage": 1.0,
+            "threshold": 0.0,
+            "eval_coverage": 1.0,
+            "eval_country_acc_pct": 45.7,
+            "eval_geoscore": 2411.7
+          },
+          {
+            "target_coverage": 0.8,
+            "threshold": 0.15266670286655426,
+            "eval_coverage": 0.7146,
+            "eval_country_acc_pct": 53.48,
+            "eval_geoscore": 2771.4
+          },
+          {
+            "target_coverage": 0.6,
+            "threshold": 0.23995140194892883,
+            "eval_coverage": 0.4818,
+            "eval_country_acc_pct": 60.23,
+            "eval_geoscore": 3061.1
+          },
+          {
+            "target_coverage": 0.4,
+            "threshold": 0.36087852716445923,
+            "eval_coverage": 0.2798,
+            "eval_country_acc_pct": 67.12,
+            "eval_geoscore": 3361.4
+          },
+          {
+            "target_coverage": 0.2,
+            "threshold": 0.572120189666748,
+            "eval_coverage": 0.1148,
+            "eval_country_acc_pct": 76.66,
+            "eval_geoscore": 3807.7
+          }
+        ],
+        "norm_entropy_conf": [
+          {
+            "target_coverage": 1.0,
+            "threshold": 0.0,
+            "eval_coverage": 1.0,
+            "eval_country_acc_pct": 45.7,
+            "eval_geoscore": 2411.7
+          },
+          {
+            "target_coverage": 0.8,
+            "threshold": 0.4002451421423409,
+            "eval_coverage": 0.6752,
+            "eval_country_acc_pct": 55.45,
+            "eval_geoscore": 2854.2
+          },
+          {
+            "target_coverage": 0.6,
+            "threshold": 0.48913802675814194,
+            "eval_coverage": 0.4328,
+            "eval_country_acc_pct": 64.14,
+            "eval_geoscore": 3235.6
+          },
+          {
+            "target_coverage": 0.4,
+            "threshold": 0.5866864750823998,
+            "eval_coverage": 0.249,
+            "eval_country_acc_pct": 72.21,
+            "eval_geoscore": 3588.6
+          },
+          {
+            "target_coverage": 0.2,
+            "threshold": 0.7137592474111347,
+            "eval_coverage": 0.1024,
+            "eval_country_acc_pct": 79.1,
+            "eval_geoscore": 3994.6
+          }
+        ]
+      },
+      "curves_eval": {
+        "max_prob": [
+          {
+            "coverage": 1.0,
+            "n": 5000,
+            "threshold": 0.03504019230604172,
+            "country_acc_pct": 45.7,
+            "geoscore": 2411.7,
+            "median_km": 1003.0
+          },
+          {
+            "coverage": 0.8,
+            "n": 4000,
+            "threshold": 0.1276208907365799,
+            "country_acc_pct": 51.1,
+            "geoscore": 2654.8,
+            "median_km": 741.4
+          },
+          {
+            "coverage": 0.6,
+            "n": 3000,
+            "threshold": 0.1911829262971878,
+            "country_acc_pct": 56.47,
+            "geoscore": 2901.1,
+            "median_km": 505.6
+          },
+          {
+            "coverage": 0.4,
+            "n": 2000,
+            "threshold": 0.2812139391899109,
+            "country_acc_pct": 62.3,
+            "geoscore": 3145.2,
+            "median_km": 351.9
+          },
+          {
+            "coverage": 0.2,
+            "n": 1000,
+            "threshold": 0.4441181421279907,
+            "country_acc_pct": 71.0,
+            "geoscore": 3529.9,
+            "median_km": 218.1
+          }
+        ],
+        "norm_entropy_conf": [
+          {
+            "coverage": 1.0,
+            "n": 5000,
+            "threshold": 0.20412679208677365,
+            "country_acc_pct": 45.7,
+            "geoscore": 2411.7,
+            "median_km": 1003.0
+          },
+          {
+            "coverage": 0.8,
+            "n": 4000,
+            "threshold": 0.35979202807502675,
+            "country_acc_pct": 51.25,
+            "geoscore": 2679.8,
+            "median_km": 726.8
+          },
+          {
+            "coverage": 0.6,
+            "n": 3000,
+            "threshold": 0.4249102177512444,
+            "country_acc_pct": 57.9,
+            "geoscore": 2966.8,
+            "median_km": 487.6
+          },
+          {
+            "coverage": 0.4,
+            "n": 2000,
+            "threshold": 0.5040499736017463,
+            "country_acc_pct": 64.9,
+            "geoscore": 3281.0,
+            "median_km": 319.5
+          },
+          {
+            "coverage": 0.2,
+            "n": 1000,
+            "threshold": 0.6217842931203843,
+            "country_acc_pct": 74.7,
+            "geoscore": 3704.6,
+            "median_km": 199.8
+          }
+        ],
+        "country_mass": [
+          {
+            "coverage": 1.0,
+            "n": 5000,
+            "threshold": 0.04123938828706741,
+            "country_acc_pct": 45.7,
+            "geoscore": 2411.7,
+            "median_km": 1003.0
+          },
+          {
+            "coverage": 0.8,
+            "n": 4000,
+            "threshold": 0.2080262303352356,
+            "country_acc_pct": 53.83,
+            "geoscore": 2686.6,
+            "median_km": 718.7
+          },
+          {
+            "coverage": 0.6,
+            "n": 3000,
+            "threshold": 0.34165146946907043,
+            "country_acc_pct": 63.67,
+            "geoscore": 2990.7,
+            "median_km": 486.3
+          },
+          {
+            "coverage": 0.4,
+            "n": 2000,
+            "threshold": 0.5119966268539429,
+            "country_acc_pct": 75.15,
+            "geoscore": 3358.3,
+            "median_km": 322.5
+          },
+          {
+            "coverage": 0.2,
+            "n": 1000,
+            "threshold": 0.7600233554840088,
+            "country_acc_pct": 88.3,
+            "geoscore": 3786.1,
+            "median_km": 214.1
+          }
+        ]
+      },
+      "curves_eval_uncalibrated_max_prob": [
+        {
+          "coverage": 1.0,
+          "n": 5000,
+          "threshold": 0.04451456293463707,
+          "country_acc_pct": 45.7,
+          "geoscore": 2411.3,
+          "median_km": 1002.6
+        },
+        {
+          "coverage": 0.8,
+          "n": 4000,
+          "threshold": 0.16632521152496338,
+          "country_acc_pct": 50.92,
+          "geoscore": 2651.3,
+          "median_km": 745.7
+        },
+        {
+          "coverage": 0.6,
+          "n": 3000,
+          "threshold": 0.24857117235660553,
+          "country_acc_pct": 55.93,
+          "geoscore": 2877.3,
+          "median_km": 527.4
+        },
+        {
+          "coverage": 0.4,
+          "n": 2000,
+          "threshold": 0.3565163016319275,
+          "country_acc_pct": 61.35,
+          "geoscore": 3112.6,
+          "median_km": 364.1
+        },
+        {
+          "coverage": 0.2,
+          "n": 1000,
+          "threshold": 0.548236608505249,
+          "country_acc_pct": 69.9,
+          "geoscore": 3469.2,
+          "median_km": 233.2
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "geoscore": {
+      "b32_mean": 1975.92,
+      "l14_mean": 2410.93,
+      "l14_minus_b32_mean": 435.0,
+      "paired_seed_deltas": [
+        437.34,
+        426.44,
+        441.23
+      ]
+    },
+    "country_acc_pct": {
+      "b32_mean": 37.43,
+      "l14_mean": 45.81,
+      "l14_minus_b32_mean": 8.37,
+      "paired_seed_deltas": [
+        8.58,
+        8.88,
+        7.66
+      ]
+    },
+    "mean_km": {
+      "b32_mean": 4085.29,
+      "l14_mean": 3074.53,
+      "l14_minus_b32_mean": -1010.76,
+      "paired_seed_deltas": [
+        -1006.1,
+        -970.57,
+        -1055.61
+      ]
+    },
+    "median_km": {
+      "b32_mean": 1690.29,
+      "l14_mean": 988.73,
+      "l14_minus_b32_mean": -701.56,
+      "paired_seed_deltas": [
+        -697.39,
+        -689.64,
+        -717.64
+      ]
+    },
+    "canada_to_us_pct": {
+      "b32_mean": 40.34,
+      "l14_mean": 38.65,
+      "l14_minus_b32_mean": -1.69,
+      "paired_seed_deltas": [
+        -6.16,
+        -1.09,
+        2.17
+      ]
+    }
+  }
+}

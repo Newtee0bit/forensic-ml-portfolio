@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="470" viewBox="0 0 900 470">
+<rect width="900" height="470" fill="#FFFFFF"/>
+<rect x="66" y="74" width="802" height="314" fill="#F8FAFC" rx="4"/>
+<text x="450.0" y="28" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F172A">Project 1 (Lip Reading): CER vs. WER Across Dev &amp; Frozen Final Test</text>
+<text x="450.0" y="47" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" fill="#475569">Lower is better · Unconstrained CTC decoding (no language model)</text>
+<line x1="66" y1="388.0" x2="868" y2="388.0" stroke="#CBD5E1" stroke-dasharray="4,4" stroke-width="1"/>
+<text x="56" y="392.0" text-anchor="end" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">0%</text>
+<line x1="66" y1="331.9" x2="868" y2="331.9" stroke="#CBD5E1" stroke-dasharray="4,4" stroke-width="1"/>
+<text x="56" y="335.9" text-anchor="end" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">20%</text>
+<line x1="66" y1="275.9" x2="868" y2="275.9" stroke="#CBD5E1" stroke-dasharray="4,4" stroke-width="1"/>
+<text x="56" y="279.9" text-anchor="end" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">40%</text>
+<line x1="66" y1="219.8" x2="868" y2="219.8" stroke="#CBD5E1" stroke-dasharray="4,4" stroke-width="1"/>
+<text x="56" y="223.8" text-anchor="end" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">60%</text>
+<line x1="66" y1="163.7" x2="868" y2="163.7" stroke="#CBD5E1" stroke-dasharray="4,4" stroke-width="1"/>
+<text x="56" y="167.7" text-anchor="end" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">80%</text>
+<line x1="66" y1="107.6" x2="868" y2="107.6" stroke="#CBD5E1" stroke-dasharray="4,4" stroke-width="1"/>
+<text x="56" y="111.6" text-anchor="end" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" fill="#334155">100%</text>
+<line x1="467.0" y1="74" x2="467.0" y2="388" stroke="#475569" stroke-dasharray="5,4" stroke-width="1.5"/>
+<text x="266.5" y="66" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#334155">Development Split (s2)</text>
+<text x="667.5" y="66" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="700" fill="#0F172A">Frozen Final Test (Unseen Speakers)</text>
+<rect x="89.4" y="219.8" width="41.4" height="168.2" fill="#0284C7" rx="2"/>
+<rect x="134.8" y="128.2" width="41.4" height="259.8" fill="#EA580C" rx="2"/>
+<text x="110.1" y="214.8" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#0369A1">59.98</text>
+<text x="155.6" y="123.2" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#C2410C">92.67</text>
+<text x="132.8" y="406" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Dev s2</text>
+<text x="132.8" y="421" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="9.8" fill="#334155">3-spk greedy</text>
+<text x="132.8" y="435" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="9.2" fill="#64748B">(n=100)</text>
+<rect x="223.1" y="222.0" width="41.4" height="166.0" fill="#0284C7" rx="2"/>
+<rect x="268.5" y="129.6" width="41.4" height="258.4" fill="#EA580C" rx="2"/>
+<text x="243.8" y="217.0" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#0369A1">59.21</text>
+<text x="289.2" y="124.6" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#C2410C">92.17</text>
+<text x="266.5" y="406" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Dev s2</text>
+<text x="266.5" y="421" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="9.8" fill="#334155">3-spk beam w=10</text>
+<text x="266.5" y="435" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="9.2" fill="#64748B">(selected)</text>
+<rect x="356.7" y="240.2" width="41.4" height="147.8" fill="#0284C7" rx="2"/>
+<rect x="402.2" y="121.7" width="41.4" height="266.3" fill="#EA580C" rx="2"/>
+<text x="377.4" y="235.2" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#0369A1">52.73</text>
+<text x="422.9" y="116.7" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#C2410C">95.00</text>
+<text x="400.2" y="406" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Dev s2</text>
+<text x="400.2" y="421" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="9.8" fill="#334155">5-spk greedy</text>
+<text x="400.2" y="435" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="9.2" fill="#64748B">(n=100)</text>
+<rect x="490.4" y="228.0" width="41.4" height="160.0" fill="#0284C7" rx="2"/>
+<rect x="535.8" y="136.6" width="41.4" height="251.4" fill="#EA580C" rx="2"/>
+<text x="511.1" y="223.0" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#0369A1">57.07</text>
+<text x="556.6" y="131.6" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#C2410C">89.67</text>
+<text x="533.8" y="406" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Final s7</text>
+<text x="533.8" y="421" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="9.8" fill="#334155">beam w=10</text>
+<text x="533.8" y="435" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="9.2" fill="#64748B">(n=100)</text>
+<rect x="624.1" y="235.1" width="41.4" height="152.9" fill="#0284C7" rx="2"/>
+<rect x="669.5" y="131.0" width="41.4" height="257.0" fill="#EA580C" rx="2"/>
+<text x="644.8" y="230.1" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#0369A1">54.53</text>
+<text x="690.2" y="126.0" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#C2410C">91.67</text>
+<text x="667.5" y="406" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Final s8</text>
+<text x="667.5" y="421" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="9.8" fill="#334155">beam w=10</text>
+<text x="667.5" y="435" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="9.2" fill="#64748B">(n=100)</text>
+<rect x="757.7" y="231.6" width="41.4" height="156.4" fill="#0284C7" rx="2"/>
+<rect x="803.2" y="133.8" width="41.4" height="254.2" fill="#EA580C" rx="2"/>
+<text x="778.4" y="226.6" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#0369A1">55.80</text>
+<text x="823.9" y="128.8" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="10" font-weight="700" fill="#C2410C">90.67</text>
+<text x="801.2" y="406" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="10.5" font-weight="700" fill="#0F172A">Final Pooled</text>
+<text x="801.2" y="421" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="9.8" fill="#334155">s7+s8 beam</text>
+<text x="801.2" y="435" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="9.2" fill="#64748B">(n=200)</text>
+<line x1="66" y1="74" x2="66" y2="388" stroke="#64748B" stroke-width="1.2"/>
+<line x1="66" y1="388" x2="868" y2="388" stroke="#64748B" stroke-width="1.2"/>
+<text x="18" y="231.0" text-anchor="middle" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="12" font-weight="600" fill="#1E293B" transform="rotate(-90 18 231.0)">Error Rate (%)</text>
+<rect x="335.0" y="438" width="14" height="12" fill="#0284C7" rx="2"/>
+<text x="354.0" y="448" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">CER (%) ↓</text>
+<rect x="465.0" y="438" width="14" height="12" fill="#EA580C" rx="2"/>
+<text x="484.0" y="448" font-family="Segoe UI, DejaVu Sans, Arial, sans-serif" font-size="11" font-weight="600" fill="#0F172A">WER (%) ↓</text>
+</svg>

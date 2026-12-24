@@ -1,0 +1,11 @@
+{
+  "train_samples": 15000,
+  "test_samples": 3000,
+  "n_cells": 500,
+  "model_mean_error_km": 4418.16,
+  "model_median_error_km": 2104.5,
+  "model_geoscore": 1729.44,
+  "model_country_acc_pct": 32.03,
+  "baseline_mean_error_km": 9550.04,
+  "baseline_geoscore": 129.41
+}
