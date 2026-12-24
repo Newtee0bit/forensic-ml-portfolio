@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Forensic ML Suite — Command Center</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 28 28'%3E%3Cpath d='M14 2.5L24 8.25V19.75L14 25.5L4 19.75V8.25L14 2.5Z' fill='%23D4FF3F' stroke='%230B0C0E' stroke-width='2'/%3E%3Ccircle cx='14' cy='14' r='3.5' fill='%230B0C0E'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Left Slim Vertical Icon Rail (becomes bottom bar on <= 768px) -->
+    <aside class="icon-rail" aria-label="Primary navigation">
+      <a class="rail-brand" href="#/" title="Forensic ML Command Center" aria-label="Forensic ML Home">
+        <svg viewBox="0 0 28 28" width="24" height="24" fill="none" aria-hidden="true">
+          <path d="M14 2.5L24 8.25V19.75L14 25.5L4 19.75V8.25L14 2.5Z" stroke="#0B0C0E" stroke-width="2" fill="#D4FF3F" stroke-linejoin="round" />
+          <circle cx="14" cy="14" r="3.2" fill="#0B0C0E" />
+          <path d="M14 7.5V10M14 18V20.5M7.5 14H10M18 14H20.5" stroke="#0B0C0E" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+      </a>
+
+      <nav class="rail-nav" id="primary-nav">
+        <a href="#/" data-route="/" class="rail-btn" title="Overview Command Center" aria-label="Overview">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="7" height="7" rx="1.8" />
+            <rect x="14" y="3" width="7" height="7" rx="1.8" />
+            <rect x="3" y="14" width="7" height="7" rx="1.8" />
+            <rect x="14" y="14" width="7" height="7" rx="1.8" />
+          </svg>
+          <span class="rail-label">Overview</span>
+        </a>
+
+        <a href="#/lip-reading" data-route="/lip-reading" class="rail-btn" title="01 Read Lips" aria-label="01 Read Lips">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M2 12c2.5-3.5 6-5 10-5s7.5 1.5 10 5c-2.5 3.5-6 5-10 5s-7.5-1.5-10-5Z" />
+            <path d="M4.5 12h15" />
+            <path d="M9 12c1.2 1.1 2.2 1.6 3 1.6s1.8-.5 3-1.6" />
+          </svg>
+          <span class="rail-label">Lips</span>
+        </a>
+
+        <a href="#/geolocation" data-route="/geolocation" class="rail-btn" title="02 Photo Geolocation" aria-label="02 Photo Geolocation">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 21s7-5.6 7-11a7 7 0 1 0-14 0c0 5.4 7 11 7 11Z" />
+            <circle cx="12" cy="10" r="2.6" />
+          </svg>
+          <span class="rail-label">Geo</span>
+        </a>
+      </nav>
+
+      <div class="rail-bottom">
+        <a class="rail-status-btn" href="#/" title="Backend status">
+          <span class="status-dot" id="rail-status-dot"></span>
+        </a>
+        <a class="rail-btn rail-help-btn" href="/api/docs" target="_blank" rel="noopener noreferrer" title="OpenAPI Docs" aria-label="API Docs">
+          <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M9.6 9.5a2.4 2.4 0 1 1 3.7 2c-.9.5-1.3 1-1.3 2" />
+            <circle cx="12" cy="16.8" r="0.6" fill="currentColor" stroke="none" />
+          </svg>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="workspace">
+      <!-- Top Compact Telemetry Pill Bar (56px) -->
+      <header class="telemetry-bar">
+        <div class="telemetry-chips" aria-label="System telemetry">
+          <span class="t-chip" id="chip-models">
+            <span class="t-dot t-dot-lime"></span>
+            <span class="t-label">Models</span>
+            <strong class="t-val" id="telemetry-models">2 Live</strong>
+          </span>
+          <span class="t-chip" id="health-pill" title="Backend inference status">
+            <span class="health-dot"></span>
+            <span class="t-label">Backend</span>
+            <strong class="t-val" id="health-text">Checking...</strong>
+          </span>
+          <span class="t-chip t-chip-hide-sm">
+            <span class="t-label">Lip WER</span>
+            <strong class="t-val">49.08%</strong>
+          </span>
+          <span class="t-chip t-chip-hide-sm">
+            <span class="t-label">Geo L/14</span>
+            <strong class="t-val">48.69%</strong>
+          </span>
+          <span class="t-chip t-chip-hide-md">
+            <span class="t-label">ECE</span>
+            <strong class="t-val">2.61%</strong>
+          </span>
+        </div>
+
+        <div class="telemetry-right">
+          <form class="quick-search" id="quick-search-form" role="search">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7" />
+              <line x1="16.5" y1="16.5" x2="21" y2="21" />
+            </svg>
+            <input
+              id="quick-search-input"
+              type="search"
+              placeholder="Jump to lab..."
+              aria-label="Jump to lab"
+              list="quick-jump-list"
+              autocomplete="off"
+            />
+            <datalist id="quick-jump-list">
+              <option value="Overview"></option>
+              <option value="01 Read Lips"></option>
+              <option value="02 Photo Geolocation"></option>
+            </datalist>
+          </form>
+
+          <span class="lab-badge">
+            <span class="lab-avatar" aria-hidden="true">FM</span>
+            <span class="lab-badge-text">Forensic ML Lab</span>
+          </span>
+        </div>
+      </header>
+
+      <!-- Routed View Container -->
+      <main id="app-root" class="app-main" tabindex="-1">
+        <noscript>
+          <div class="caveat-card">
+            <span class="caveat-title">JavaScript Required</span>
+            <p>Enable JavaScript for interactive routing, camera capture, and live CPU inference.</p>
+          </div>
+        </noscript>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
