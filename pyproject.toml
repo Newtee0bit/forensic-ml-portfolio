@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "forensic-ml-portfolio"
+version = "1.0.0"
+description = "End-to-end computer vision and multimodal deep learning pipelines for photo geolocation and silent-video lip reading."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "torch>=2.1.0",
+    "open-clip-torch>=2.24.0",
+    "scikit-learn>=1.3.0",
+    "numpy>=1.24.0",
+    "Pillow>=10.0.0",
+    "opencv-python-headless>=4.8.0",
+    "mediapipe>=0.10.0",
+    "jiwer>=3.0.0",
+    "gradio>=4.0.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

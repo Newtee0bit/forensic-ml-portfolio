@@ -1,0 +1,55 @@
+# Raw datasets & local binary artifacts
+data/
+raw/
+artifacts/
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+*.mpg
+*.mp4
+*.avi
+*.mov
+
+# Allow the compact 197 KB walkthrough demo clip
+!reports/lip_reading/figures/walkthrough.mp4
+
+# Model checkpoints & large tensor arrays
+*.pt
+*.pth
+*.ckpt
+*.onnx
+*.safetensors
+*.npy
+*.npz
+*.h5
+*.bin
+
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Notebooks
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/
+
+# Personal local study notes (kept on disk, excluded from public repo)
+docs/forensic-ml-study-guide-th.md
+
+# Environment, logs & OS files
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
